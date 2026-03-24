@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watermark Commercial Properties – See When Tenants Set Up Utilities</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f0f0; color: #111; }
+
+  /* NAV */
+  nav {
+    background: #1a1a1a;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 28px; height: 60px;
+    border-bottom: 1px solid #333;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 8px; }
+  .nav-icon {
+    width: 30px; height: 30px; background: #3a9c3a; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-icon svg { width: 16px; height: 16px; fill: #fff; }
+  .nav-brand-name { font-size: 16px; font-weight: 700; color: #fff; }
+  .btn-demo {
+    background: #5cb85c; color: #fff; font-weight: 700; font-size: 14px;
+    text-decoration: none; padding: 10px 22px; border-radius: 8px;
+  }
+  .btn-demo:hover { background: #4a9a4a; }
+
+  /* HERO */
+  .hero { text-align: center; padding: 52px 20px 36px; background: #f0f0f0; }
+  .hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900; color: #111; margin-bottom: 12px; line-height: 1.1; }
+  .hero p { font-size: 16px; color: #555; margin-bottom: 2px; }
+  .hero p.last { margin-bottom: 28px; }
+
+  /* OUTER DASHBOARD WRAP */
+  .dash-outer {
+    max-width: 940px; margin: 0 auto;
+    background: #eaeaea; border-radius: 16px;
+    padding: 20px; display: flex; flex-direction: column; gap: 14px;
+  }
+
+  /* TOP ROW: logo card left + stats right */
+  .dash-top { display: flex; gap: 14px; }
+  .logo-card {
+    background: #111; border-radius: 12px;
+    flex: 0 0 340px; display: flex; align-items: center; justify-content: center;
+    padding: 28px; min-height: 200px;
+  }
+  .logo-card img { max-width: 260px; max-height: 130px; object-fit: contain;  }
+  .stats-grid {
+    flex: 1; display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .stat-card {
+    background: #fff; border-radius: 12px; padding: 18px 16px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .stat-ico {
+    width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .stat-ico.green  { background: #3a9c3a; }
+  .stat-ico.green2 { background: #3a9c3a; }
+  .stat-ico.blue   { background: #2196f3; }
+  .stat-ico.orange { background: #f57c00; }
+  .stat-ico svg { width: 22px; height: 22px; fill: #fff; }
+  .stat-val { font-size: 17px; font-weight: 700; }
+  .stat-val.gv  { color: #3a9c3a; }
+  .stat-val.bv  { color: #2196f3; }
+  .stat-val.ov  { color: #f57c00; }
+  .stat-lbl { font-size: 13px; color: #999; margin-top: 2px; }
+
+  /* LINK BOX */
+  .link-box {
+    background: #fff; border-radius: 12px;
+    padding: 22px 28px; text-align: center;
+  }
+  .link-box p { font-size: 17px; font-weight: 800; color: #111; line-height: 1.4; margin-bottom: 14px; }
+  .link-box p span { color: #3a9c3a; font-weight: 800; }
+  .link-row {
+    display: flex; max-width: 700px; margin: 0 auto;
+    border: 2px solid #f0a500; border-radius: 40px; overflow: hidden;
+  }
+  .link-row input {
+    flex: 1; border: none; outline: none; padding: 13px 22px;
+    font-size: 15px; color: #333; background: transparent;
+  }
+  .link-row button {
+    background: #f0a500; color: #111; border: none; cursor: pointer;
+    padding: 13px 30px; font-size: 15px; font-weight: 800;
+    border-radius: 0 38px 38px 0; white-space: nowrap;
+  }
+  .link-row button:hover { background: #d99300; }
+
+  /* UTILITY ACTIVATIONS */
+  .act-box { background: #fff; border-radius: 12px; padding: 20px 24px; }
+  .act-title { font-size: 22px; font-weight: 900; color: #111; margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    font-size: 13px; font-weight: 700; color: #444;
+    padding: 9px 10px; text-align: left;
+    border-bottom: 2px solid #ddd;
+  }
+  td {
+    padding: 14px 10px; font-size: 14px; color: #222;
+    border-bottom: 1px solid #f0f0f0; vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Utility status icons — pure CSS/SVG circles */
+  .ic {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .ic-ok   { background: #3a9c3a; }
+  .ic-ok svg   { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .ic-clk  { background: #f57c00; }
+  .ic-clk svg  { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; }
+  .ic-ok-outline {
+    width: 30px; height: 30px; border-radius: 50%; border: 2px solid #3a9c3a;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .ic-ok-outline svg { width: 15px; height: 15px; fill: none; stroke: #3a9c3a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .na-txt { color: #bbb; font-size: 13px; font-weight: 500; }
+  .arrow { color: #bbb; font-size: 20px; font-weight: 300; cursor: pointer; }
+
+  /* CTA below dashboard */
+  .dash-cta { text-align: center; margin-top: 14px; }
+  .dash-cta a { color: #3a9c3a; font-weight: 700; font-size: 15px; text-decoration: none; }
+  .dash-cta a:hover { text-decoration: underline; }
+  .free-tag { font-size: 13px; color: #999; margin-top: 8px; }
+
+  /* SECTIONS */
+  .section { padding: 64px 20px; }
+  .section-white { background: #fff; }
+  .section-gray  { background: #f0f0f0; }
+  .section-center { text-align: center; }
+  .section h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 900; color: #111; margin-bottom: 10px; }
+  .sec-sub { font-size: 15px; color: #666; margin-bottom: 40px; }
+
+  /* STEPS */
+  .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; max-width: 860px; margin: 0 auto 36px; }
+  @media(max-width:640px){ .steps { grid-template-columns: 1fr; } }
+  .step { text-align: center; }
+  .step-lbl { font-size: 12px; font-weight: 700; color: #999; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  .step img { width: 100%; max-width: 240px; border-radius: 12px; display: block; margin: 0 auto 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .step h4 { font-size: 14px; font-weight: 600; color: #222; line-height: 1.45; }
+  .btn-green {
+    display: inline-block; background: #5cb85c; color: #fff;
+    font-weight: 700; font-size: 15px; text-decoration: none;
+    padding: 13px 28px; border-radius: 8px;
+  }
+  .btn-green:hover { background: #4a9a4a; }
+
+  /* FEATURES */
+  .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; max-width: 820px; margin: 0 auto 28px; }
+  @media(max-width:560px){ .feat-grid { grid-template-columns: 1fr; } }
+  .feat { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; }
+  .feat-ico { font-size: 24px; flex-shrink: 0; }
+  .feat p { font-size: 15px; color: #222; font-weight: 500; line-height: 1.4; }
+  .phone-img { text-align: center; margin-top: 28px; }
+  .phone-img img { max-width: 280px; width: 100%; border-radius: 28px; box-shadow: 0 8px 36px rgba(0,0,0,0.18); }
+
+  /* REVENUE */
+  .rev-box { max-width: 640px; margin: 0 auto; text-align: center; }
+  .rev-box h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 18px; color: #111; }
+  .rev-box p { font-size: 15px; color: #444; line-height: 2; }
+
+  /* TESTIMONIALS */
+  .test-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(270px,1fr)); gap: 16px; max-width: 1060px; margin: 0 auto 32px; }
+  .test-card { background: #fff; border-radius: 12px; padding: 20px; border: 1px solid #e5e5e5; }
+  .test-card p { font-size: 14px; color: #333; line-height: 1.65; margin-bottom: 14px; font-style: italic; }
+  .test-auth { display: flex; align-items: center; gap: 12px; }
+  .test-auth img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #eee; }
+  .test-auth strong { font-size: 13px; color: #111; display: block; }
+  .test-auth span { font-size: 12px; color: #999; }
+
+  /* FOOTER */
+  footer { background: #1a1a1a; color: rgba(255,255,255,.6); padding: 34px 36px 22px; }
+  .foot-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+  .foot-brand { display: flex; align-items: center; gap: 8px; }
+  .foot-ico { width: 26px; height: 26px; background: #3a9c3a; border-radius: 50%; display:flex; align-items:center; justify-content:center; }
+  .foot-ico svg { width: 14px; height: 14px; fill: #fff; }
+  .foot-name { color: #fff; font-size: 15px; font-weight: 700; }
+  .foot-phone { color: rgba(255,255,255,.6); font-size: 14px; text-decoration: none; }
+  .foot-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid rgba(255,255,255,.1); padding-top: 16px; }
+  .foot-bottom p { font-size: 13px; }
+  .foot-soc { display: flex; gap: 14px; }
+  .foot-soc a img { width: 18px; height: 18px; filter: brightness(0) invert(1); opacity: .55; }
+  .foot-soc a:hover img { opacity: 1; }
+
+  @media(max-width:680px){
+    .dash-top { flex-direction: column; }
+    .logo-card { flex: unset; min-height: 140px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* PHONE MOCKUP */
+  .phone-mockup {
+    display: inline-block;
+    background: #e0e0e0;
+    border-radius: 40px;
+    padding: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25), inset 0 0 0 2px #c0c0c0;
+    max-width: 300px;
+    width: 100%;
+  }
+  .phone-screen {
+    background: #fafafa;
+    border-radius: 30px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  .ph-header {
+    background: #fff;
+    border-bottom: 1px solid #efefef;
+  }
+  .ph-logo-bar {
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px 20px 10px;
+    background: #111111;
+  }
+  .ph-logo { height: 38px; object-fit: contain; max-width: 180px; }
+  .ph-address-bar {
+    background: #f7f7f7;
+    border-top: 1px solid #efefef;
+    padding: 5px 14px;
+    font-size: 9.5px; color: #cc2200; font-weight: 600;
+    text-align: center;
+  }
+  .ph-title { text-align: center; padding: 10px 16px 6px; background:#fff; }
+  .ph-key-text { font-size: 18px; font-weight: 800; color: #b8860b; }
+  .ph-sub-text { font-size: 15px; font-weight: 800; color: #111; }
+  .ph-progress-wrap { text-align: center; padding: 10px 0 6px; background:#fff; }
+  .ph-circle { position: relative; width: 80px; height: 80px; margin: 0 auto; }
+  .ph-ring { width: 80px; height: 80px; }
+  .ph-key { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 28px; }
+  .ph-pct { font-size: 13px; font-weight: 700; color: #3a9c3a; margin-top: 4px; padding-bottom: 10px; }
+  .ph-utils { background: #fff; }
+  .ph-util-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 14px;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .ph-util-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .ph-util-info { flex: 1; text-align: left; }
+  .ph-util-info strong { font-size: 13px; font-weight: 700; color: #111; display: block; }
+  .ph-util-info span { font-size: 11px; color: #888; }
+  .ph-util-arrow { color: #bbb; font-size: 18px; }
+  .ph-footer { background: #fff; padding: 12px 14px 16px; text-align: center; border-top: 1px solid #f0f0f0; }
+  .ph-footer-q { font-size: 11px; color: #333; margin-bottom: 3px; }
+  .ph-footer-s { font-size: 10px; color: #555; margin-bottom: 3px; }
+  .ph-footer-tel { font-size: 12px; font-weight: 700; color: #1a6fd4; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-icon">
+      <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    </div>
+    <span class="nav-brand-name">Utility Profit</span>
+  </div>
+  <a href="https://www.utilityprofit.com/dashboard-setup-book-a-demo" class="btn-demo">Book a Demo →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>See when tenants set up utilities</h1>
+  <p>Tenants confirm setup. You get notified automatically.</p>
+  <p class="last">Preview it for your vacancies below.</p>
+
+  <div class="dash-outer">
+
+    <!-- TOP: Logo + Stats -->
+    <div class="dash-top">
+      <div class="logo-card">
+        <img src="data:image/png;base64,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" alt="Watermark Commercial Properties">
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-ico green">
+            <svg viewBox="0 0 24 24" fill="white"><text y="18" font-size="17" font-weight="900" font-family="Arial" fill="white">$</text></svg>
+          </div>
+          <div>
+            <div class="stat-val gv">50 Total</div>
+            <div class="stat-lbl">This month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico green2">
+            <svg viewBox="0 0 24 24"><path d="M3 21V9l9-7 9 7v12H15v-5h-6v5H3z"/></svg>
+          </div>
+          <div>
+            <div class="stat-val gv">75 Pending</div>
+            <div class="stat-lbl">Payout to you</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico blue">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          </div>
+          <div>
+            <div class="stat-val bv">3 Upcoming</div>
+            <div class="stat-lbl">Move-Ins</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="9" fill="none"/><polyline points="12,7 12,12 15,15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="stat-val ov">3 Pending</div>
+            <div class="stat-lbl">Activations</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LINK BOX -->
+    <div class="link-box">
+      <p>Send this link to any tenant<br>so they can <span>activate utilities</span></p>
+      <div class="link-row">
+        <input type="text" value="utility-setup.com/ankor-management" readonly>
+        <button onclick="navigator.clipboard.writeText('utility-setup.com/ankor-management');this.textContent='Copied!'">Copy Link</button>
+      </div>
+    </div>
+
+    <!-- UTILITY ACTIVATIONS TABLE -->
+    <div class="act-box">
+      <div class="act-title">Utility Activations</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:38%">Address</th>
+            <th>Tenant</th>
+            <th>Lease Start</th>
+            <th>Electricity</th>
+            <th>Gas</th>
+            <th>Water</th>
+            <th>Trash</th>
+            <th>Internet</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>460 W. 42nd St. #51H, New York, NY</td>
+            <td style="color:#777">—</td>
+            <td style="color:#777">—</td>
+            <td><span class="ic ic-ok"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+            <td><span class="ic ic-ok"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+            <td><span class="na-txt">N/A</span></td>
+            <td><span class="ic ic-clk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg></span></td>
+            <td><span class="ic ic-ok"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+            <td class="arrow">›</td>
+          </tr>
+          <tr>
+            <td>11 Hoyt St. #24K, Brooklyn, NY</td>
+            <td style="color:#777">—</td>
+            <td style="color:#777">—</td>
+            <td><span class="ic ic-clk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg></span></td>
+            <td><span class="na-txt">N/A</span></td>
+            <td><span class="ic ic-clk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg></span></td>
+            <td><span class="na-txt">N/A</span></td>
+            <td><span class="ic-ok-outline"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+            <td class="arrow">›</td>
+          </tr>
+          <tr>
+            <td>10 Nevins St. #9B, Brooklyn, NY</td>
+            <td style="color:#777">—</td>
+            <td style="color:#777">—</td>
+            <td><span class="ic ic-clk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg></span></td>
+            <td><span class="ic ic-ok"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+            <td><span class="ic ic-ok"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+            <td><span class="ic ic-ok"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+            <td><span class="ic ic-ok"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+            <td class="arrow">›</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- end dash-outer -->
+
+  <div class="dash-cta">
+    <a href="https://www.utilityprofit.com/dashboard-setup-book-a-demo">Turn this on for all properties →</a>
+  </div>
+  <p class="free-tag">Free for PMs, free for tenants</p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-white section-center">
+  <h2>How it works</h2>
+  <p class="sec-sub">Utility Profit handles setup for tenants — and keeps you in the loop.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-lbl">Step 1</div>
+      <img src="https://cdn.prod.website-files.com/689fa42fc2452d290047f9e6/6913b3bc770b2bbde74e5748_c2b0534baf22d6a5832647bf00126df3788d9b6f.png" alt="Step 1">
+      <h4>Tenants are guided through utility setups with a custom link</h4>
+    </div>
+    <div class="step">
+      <div class="step-lbl">Step 2</div>
+      <img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f5463f4b1d23a39ef4697_General%20Utility%20Proof.png" alt="Step 2">
+      <h4>Tenants upload proof as they go</h4>
+    </div>
+    <div class="step">
+      <div class="step-lbl">Step 3</div>
+      <img src="https://cdn.prod.website-files.com/689fa42fc2452d290047f9e6/6913b3bc770b2bbde74e5745_9509882f02ca42a328cde4c7c23c60697ca8d61e.png" alt="Step 3">
+      <h4>You're notified as soon as setup is complete</h4>
+    </div>
+  </div>
+  <a href="https://www.utilityprofit.com/dashboard-setup-book-a-demo" class="btn-green">Schedule a demo →</a>
+</section>
+
+<!-- HOW TENANTS SET UP -->
+<section class="section section-gray section-center">
+  <h2><strong>How Tenants Set Up Utilities</strong></h2>
+  <p class="sec-sub">They get a link. You get proof. No back-and-forth.</p>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-ico">🔁</div><p>Syncs daily with your property management software</p></div>
+    <div class="feat"><div class="feat-ico">📍</div><p>Finds the right utility companies for each property address</p></div>
+    <div class="feat"><div class="feat-ico">🏡</div><p>Sends tenants a branded link with step-by-step setup for their unit</p></div>
+    <div class="feat"><div class="feat-ico">💬</div><p>Offers branded, US-based support by call or text if they get stuck</p></div>
+  </div>
+  <p style="font-size:14px;color:#666;margin-bottom:14px;">Preview what tenants will actually see</p>
+  <a href="https://www.utilityprofit.com/dashboard-setup-book-a-demo" class="btn-green">See a live preview</a>
+  <div class="phone-img">
+    <div class="phone-mockup">
+      <div class="phone-screen">
+        <!-- Header -->
+        <div class="ph-header">
+          <div class="ph-logo-bar">
+            <img src="data:image/png;base64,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" alt="Watermark Commercial Properties" class="ph-logo">
+          </div>
+          <div class="ph-address-bar">📍 460 W. 42nd St. #51H, New York, NY</div>
+        </div>
+        <!-- Title -->
+        <div class="ph-title">
+          <span class="ph-key-text">Get your key</span><br>
+          <span class="ph-sub-text">by turning on your utilities.</span>
+        </div>
+        <!-- Progress circle -->
+        <div class="ph-progress-wrap">
+          <div class="ph-circle">
+            <svg viewBox="0 0 80 80" class="ph-ring">
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#e8e8e8" stroke-width="4"/>
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#3a9c3a" stroke-width="4"
+                stroke-dasharray="213" stroke-dashoffset="202" stroke-linecap="round"
+                transform="rotate(-90 40 40)"/>
+            </svg>
+            <div class="ph-key">🔑</div>
+          </div>
+          <div class="ph-pct">5% complete</div>
+        </div>
+        <!-- Utility rows -->
+        <div class="ph-utils">
+          <div class="ph-util-row">
+            <div class="ph-util-icon" style="background:#e8f4fd;">💧</div>
+            <div class="ph-util-info"><strong>Water</strong><span>Metro Water Company</span></div>
+            <div class="ph-util-arrow">›</div>
+          </div>
+          <div class="ph-util-row">
+            <div class="ph-util-icon" style="background:#f5f0e8;">🔌</div>
+            <div class="ph-util-info"><strong>Electricity</strong><span>Summit Power Co.</span></div>
+            <div class="ph-util-arrow">›</div>
+          </div>
+          <div class="ph-util-row">
+            <div class="ph-util-icon" style="background:#fdf0e8;">🔥</div>
+            <div class="ph-util-info"><strong>Gas</strong><span>American Utility Gas</span></div>
+            <div class="ph-util-arrow">›</div>
+          </div>
+          <div class="ph-util-row">
+            <div class="ph-util-icon" style="background:#f0eef8;">🗑️</div>
+            <div class="ph-util-info"><strong>Trash</strong><span>Municipal Waste Services</span></div>
+            <div class="ph-util-arrow">›</div>
+          </div>
+          <div class="ph-util-row">
+            <div class="ph-util-icon" style="background:#3b5bdb; border-radius:12px;">
+              <span style="font-size:18px;">📶</span>
+            </div>
+            <div class="ph-util-info"><strong>Internet</strong><span>Spectrum, Xfinity</span></div>
+            <div class="ph-util-arrow">›</div>
+          </div>
+        </div>
+        <!-- Footer -->
+        <div class="ph-footer">
+          <div class="ph-footer-q">⚡ <strong>Have questions about utilities?</strong></div>
+          <div class="ph-footer-s">Get human support (9am–5pm CST):</div>
+          <div class="ph-footer-tel">Please text (737) 377-1570</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVENUE -->
+<section class="section section-white section-center">
+  <h2><strong>Get paid every time tenants set up utilities</strong></h2>
+  <div class="rev-box" style="margin-top:16px;">
+    <h3>Utility Profit is free for you and your tenants</h3>
+    <p>
+      Tenants see all of the options for their home.<br>
+      When they set up a service, we get paid by the provider — and share it with you.<br>
+      The services we share are never marked up.<br>
+      We do not sell tenants' or your owners' data.
+    </p>
+    <div style="margin-top:28px;">
+      <a href="https://www.utilityprofit.com/dashboard-setup-book-a-demo" class="btn-green">Schedule a demo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-gray section-center">
+  <h2>What Property Managers are Saying</h2><br>
+  <div class="test-grid">
+    <div class="test-card"><p>"Utility Profit is our 'easy button.' Since making the switch we are batting 1,000% for tenant satisfaction. It's so easy for the tenants to get utilities set up and for our team to confirm. The payments are a nice bonus."</p><div class="test-auth"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f5476aed316894837e63d_1594691059480.jpg" alt=""><div><strong>Dan Mckee</strong><span>Keyrenter Knoxville</span></div></div></div>
+    <div class="test-card"><p>"10 out of 10 - it's much easier to navigate and helps us see the information we need. So I highly suggest Utility Profit. It makes our lives easier."</p><div class="test-auth"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f5476aed316894837e64f_chicago%20logo.png" alt=""><div><strong>Kim Kanno</strong><span>Chicago Style Management</span></div></div></div>
+    <div class="test-card"><p>"The streamlined process has saved us countless hours and made our move-in experience seamless for tenants. Plus, the additional revenue stream has been a fantastic bonus!"</p><div class="test-auth"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f5476aed316894837e655_1677909749022.jpg" alt=""><div><strong>Kenny Hall</strong><span>Liv Indy</span></div></div></div>
+    <div class="test-card"><p>"Everything is in one place for our tenants to see what they need; there is someone other than myself for tenants to contact when they have questions."</p><div class="test-auth"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f5476aed316894837e652_bella.png" alt=""><div><strong>Bella Goody</strong><span>Triangle Specialist</span></div></div></div>
+    <div class="test-card"><p>"We like the platform very much. It helps us not have to 'chase' after residents. Our residents have liked the platform, we have received no complaint."</p><div class="test-auth"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f5476aed316894837e640_1540330175813.jpg" alt=""><div><strong>Margaret Edwards</strong><span>Open Door Rentals & Real Estate</span></div></div></div>
+    <div class="test-card"><p>"Utility Profit is a well thought out, fully baked platform that allows me to check in on tenant utility activation easily and was a complete cinch to get set up!"</p><div class="test-auth"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f5476aed316894837e63a_1516852637986.jpg" alt=""><div><strong>Abhi Sreerama</strong><span>Keyrenter Houston</span></div></div></div>
+    <div class="test-card"><p>"It is refreshing to work with a company that truly respects and requests the input from others in the business."</p><div class="test-auth"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f5476aed316894837e62f_9dc4abb33ea18c87745513f3e4036d23dc047667-meredith-gregory-resized.png" alt=""><div><strong>Meredith Gregory</strong><span>Gillen Property Management</span></div></div></div>
+    <div class="test-card"><p>"I highly recommend Utility Profit for managing utility transfers with new tenants. Their services simplify the entire process, making it seamless and straightforward."</p><div class="test-auth"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f5476aed316894837e642_logo.png" alt=""><div><strong>Kelly Marchant</strong><span>Marchant Property Management</span></div></div></div>
+    <div class="test-card"><p>"The system is easy to use and visually attractive. It's easy for tenants and for my property management team."</p><div class="test-auth"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f5476aed316894837e638_ISxrgrvhsll57n.jpg" alt=""><div><strong>Sofia Barron</strong><span>Neighborhood Realty and Property Management</span></div></div></div>
+    <div class="test-card"><p>"We love Utility Profit! It is easy to use and makes everything conveniently viewable so we can see where we stand with each setup. We wish we had switched sooner!"</p><div class="test-auth"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f5476aed316894837e648_base_logo_transparent_background.png" alt=""><div><strong>Kate Disbrow</strong><span>Fall River Property Management</span></div></div></div>
+    <div class="test-card"><p>"It eliminated our need to create a separate document to send to new tenants informing them of the providers that service the property."</p><div class="test-auth"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f5476aed316894837e634_Screenshot%202024-07-17%20at%203.07.37%E2%80%AFPM.png" alt=""><div><strong>Angie Reynolds</strong><span>My Rent Source LLC</span></div></div></div>
+    <div class="test-card"><p>"Before Utility Profit, setting up utilities was a major hassle. Now, it's a breeze. Our tenants love the convenience, and we appreciate the efficiency and extra income."</p><div class="test-auth"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f5476aed316894837e658_images.jpg" alt=""><div><strong>Jason Huval</strong><span>Stone Oak Property Management</span></div></div></div>
+  </div>
+  <a href="https://www.utilityprofit.com/dashboard-setup-book-a-demo" class="btn-green">Schedule a demo →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <div class="foot-ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <span class="foot-name">Utility Profit</span>
+    </div>
+    <a href="tel:5120000000" class="foot-phone">📞 512-XXX-XXXX</a>
+  </div>
+  <div class="foot-bottom">
+    <p>© All rights reserved. Utility Profit.</p>
+    <div class="foot-soc">
+      <a href="https://www.facebook.com/"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f547b6f286028b0d41ad8_Vector-3.svg" alt="Facebook"></a>
+      <a href="https://twitter.com/"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f547b6f286028b0d41ad7_Vector-2.svg" alt="Twitter"></a>
+      <a href="https://www.linkedin.com/"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f547b6f286028b0d41ad6_Vector-1.svg" alt="LinkedIn"></a>
+      <a href="https://www.instagram.com/"><img src="https://cdn.prod.website-files.com/689f541e7987add7837a939e/689f547b6f286028b0d41ad9_Group%20897.svg" alt="Instagram"></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
